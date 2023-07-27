@@ -2766,13 +2766,11 @@ tree with one or more introgression events as well as a prior
 distribution for the introgression probability $\varphi$. The MSci model
 is specified in the `species&tree` block using the extended Newick
 notation [@Cardona2008]
-(fig. [6.1](#fig-msci-models){reference-type="ref"
-reference="fig-msci-models"}).
-
+```
     species&tree = 3  A  B  C
     10 10 10
     ((A, (C)H[&phi=0.5,&tau-parent=yes])S, (H[&tau-parent=yes], B) T)R;
-
+```
 The rules for the extended Newick format are as follows. '(A, B)S'
 specifies two branches from S to A and from S to B, while '(A)H'
 specifies one branch from H to A. Every branch in the tree model is
