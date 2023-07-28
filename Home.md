@@ -454,7 +454,10 @@ Imap file and this two-layer design is that one may wish to analyze the
 same sequence data with different population/species assignments of
 individual IDs. This can be achieved by editing the small Imap file
 rather than editing the larger sequence data file.
-![Imap file example](https://github.com/bpp/bpp-manual/blob/de6f1c41eae8129696e68d9f24882ad1cc49a37a/figures/fig-imap.png?raw=true)
+![imap](https://github.com/bpp/bpp-manual/blob/main/figures/fig-imap.png?raw=true)
+
+
+
 An example Imap file showing the sequence ID in the Imap file
 corresponding to that in the sequence file. Note that the caret \^
 symbol is not allowed in the sequence ID of the Imap file but is
@@ -579,106 +582,96 @@ the structure of dependencies among variables
 | (w,z)       | w and z are two different permissible types                  |
 | y [(w,z)]   | whether w or z is the permissible type depends on value of y |
 
-Symbols used to represent syntax and value types of variables in variable definitions.
+**Table 1.** Symbols used to represent syntax and value types of variables in variable definitions.
 
 
-Detailed definitions of the variables are
+Detailed definitions of all the control file variables are
 provided at the end of this section, ordered according to their indexes
-in Table [\[variableTable\]](#variableTable){reference-type="ref"
-reference="variableTable"}. If you are impatient to get started using
+in Table 2 below. If you are impatient to get started using
 the program with worked examples, you might want to now skip ahead to
-Section [4.4.2](#examplecontrolfile){reference-type="ref"
-reference="examplecontrolfile"} which explains the control file
+[Example control file](#example-control-file) which explains the control file
 variables in the context of a simple example dataset analysis. You can
 later consult this section regarding particular control file variables
 as the need arises.
 
-| Index            | Variable              | Values              | Condition          | Dependencies |
-|------------------|-----------------------|---------------------|--------------------|--------------|
-| [1](#1-seed)     | *seed*                | (-d,+d)             | True               | None         |
-| [2](#2-usedata)  | *usedata*             | b                   | True               | None         |
-| [3](#3-outfile)  | **outfile**           | s                   | True               | None         |
-| [4](#4-mcmcfile) | **mcmcfile**          | s                   | True               | None         |
-| [5](#5-seqfile)  | **seqfile**           | s                   | True               | <-17         |
-| [6](#6-finetune) | **finetune**          | b [f*]              | True               | ->8          |
-| 7                | **print**             | b b b b b           | True               | None         |
-| 8                | `burnin`              | +d                  | True               | <-6          |
-| 9                | **sampfreq**          | +d                  | True               | None         |
-| 10               | **nsample**           | +d                  | True               | None         |
-| 11               | **species&tree**      | +d s* +d* t         | True               | ->{12,16,25} |
-| 12               | `Imapfile`            | s                   | 11[1]>1            | <-11         |
-| 13               | *speciesdelimitation* | b [b f*]            | True               | ->15         |
-| 14               | *speciestree*         | b                   | True               | ->14         |
-| 15               | `speciesmodelprior`   | +d                  | 13[1]=1 OR 14[1]=1 | <-\{13,14\}  |
-| 16               | **phase**             | b*                  | 11[1]              | <-11         |
-| 17               | *nloci*               | +d                  | True               | ->5 <-31     |
-| 18               | *model*               | s                   | True               | None         |
-| 19               | *Qrates*              | b +f +f +f +f +f +f | 18=''7''           | <-18         |
-| 20               | *basefreqs*           | b +f +f +f +f       | 18=''7''           | <-18         |
-| 21               | *alphaprior*          | f f +d              | True               | None         |
-| 22               | *cleandata*           | b                   | True               | None         |
-| 23               | *thetaprior*          | s [(f*, f f s)]     | True               | None         |
-| 24               | *tauprior*            | s f f               | True               | None         |
-| 25               | `phiprior`            | f f                 | 11[4]              | <-11         |
-| 26               | *locusrate*           | +d [(f f f s, s, )] | True               | <-27 ->27    |
-| 27               | *clock*               | +d [f f f s s]      | True               | <-26 ->26    |
-| 28               | *heredity*            | +d [(f f, s)]       | True               | None         |
-| 29               | *checkpoint*          | +d [(+d)]           | True               | None         |
-| 30               | *constraintfile*      | s                   | True               | None         |
-| 31               | `threads`             | +d [ +d +d ]        | True               | ->17         |
+| Index                         | Variable              | Values              | Condition          | Dependencies |
+|-------------------------------|-----------------------|---------------------|--------------------|--------------|
+| [1](#1-seed)                  | *seed*                | (-d,+d)             | True               | None         |
+| [2](#2-usedata)               | *usedata*             | b                   | True               | None         |
+| [3](#3-outfile)               | **outfile**           | s                   | True               | None         |
+| [4](#4-mcmcfile)              | **mcmcfile**          | s                   | True               | None         |
+| [5](#5-seqfile)               | **seqfile**           | s                   | True               | <-17         |
+| [6](#6-finetune)              | **finetune**          | b [f*]              | True               | ->8          |
+| [7](#7-print)                 | **print**             | b b b b b           | True               | None         |
+| [8](#8-burnin)                | `burnin`              | +d                  | True               | <-6          |
+| [9](#9-sampfreq)              | **sampfreq**          | +d                  | True               | None         |
+| [10](#10-nsample)             | **nsample**           | +d                  | True               | None         |
+| [11](#11-species&tree)        | **species&tree**      | +d s* +d* t         | True               | ->{12,16,25} |
+| [12](#12-imapfile)            | `Imapfile`            | s                   | 11[1]>1            | <-11         |
+| [13](#13-speciesdelimitation) | *speciesdelimitation* | b [b f*]            | True               | ->15         |
+| [14](#14-speciestree)         | *speciestree*         | b                   | True               | ->14         |
+| [15](#15-speciesmodelprior)   | `speciesmodelprior`   | +d                  | 13[1]=1 OR 14[1]=1 | <-\{13,14\}  |
+| [16](#16-phase)               | **phase**             | b*                  | 11[1]              | <-11         |
+| [17](#17-nloci)               | *nloci*               | +d                  | True               | ->5 <-31     |
+| [18](#18-model)               | *model*               | s [s]               | True               | None         |
+| [19](#19-qrates)              | *Qrates*              | b +f +f +f +f +f +f | 18=''7''           | <-18         |
+| [20](#20-basefreqs)           | *basefreqs*           | b +f +f +f +f       | 18=''7''           | <-18         |
+| [21](#21-alphaprior)          | *alphaprior*          | f f +d              | True               | None         |
+| [22](#22-cleandata)           | *cleandata*           | b                   | True               | None         |
+| [23](#thetaprior)             | *thetaprior*          | s [(f*, f f s)]     | True               | None         |
+| [24](#tauprior)               | *tauprior*            | s f f               | True               | None         |
+| [25](#phiprior)               | `phiprior`            | f f                 | 11[4]              | <-11         |
+| [26](#locusrate)              | *locusrate*           | +d [(f f f s, s, )] | True               | <-27 ->27    |
+| [27](#clock)                  | *clock*               | +d [f f f s s]      | True               | <-26 ->26    |
+| [28](#heredity)               | *heredity*            | +d [(f f, s)]       | True               | None         |
+| [29](#checkpoint)             | *checkpoint*          | +d [(+d)]           | True               | None         |
+| [30](#constraintfile)         | *constraintfile*      | s                   | True               | None         |
+| [31](#threads)                | `threads`             | +d [ +d +d ]        | True               | ->17         |
+
+**Table 2.** Complete list of BPP control file variables. The column `Variable` contains the
+  control file variable name, the column `Values` specifies (using symbols) the format of the values (symbols are defined in
+  Table 1). The column `Condition` describes the conditions (if any) needed for the variable to be required. An entry
+  of True in this column means that the variable is always required/defined although possibly not explicitly (there may be a
+  default value). The column `Dependencies` lists the variables that either influence the variable (<-) or are influenced by the variable
+  (->) with the variables denoted using their index from column `Index`.
 
 
-
-Table [\[variableTable\]](#variableTable){reference-type="ref"
-reference="variableTable"} lists all the variables that can be defined
+Table 2 lists all the variables that can be defined
 in the BPP control file. The first column lists an index used to
 identify the variable in other columns of the table and to determine the
 order in which the variables are defined in subsequent text. The second
-column lists the variable name. The variable names are colored to
+column lists the variable name. The variable names are highlighted to
 indicate the structure of their dependencies among variables as follows:
 
--   Red = variable always needs to be defined, has no default value, and
+-   Bold = variable always needs to be defined, has no default value, and
     does not depend on other variables.
 
--   Blue = variable always needs to be defined, has a default value if
+-   Italic = variable always needs to be defined, has a default value if
     no value is provided in control file, and does not depend on other
     variables.
 
--   Yellow = whether variable needs to defined (and possibly also its
+-   Solid background  = whether variable needs to defined (and possibly also its
     permissible values) depends on the value of another variable.
 
--   Green = variable always needs to be defined and has no default value
+-   Regular = variable always needs to be defined and has no default value
     but its permissible values depend on the value of another variable.
 
 Column 3 lists the permissible types of each variable and the syntax for
 specifying arguments in defining the variable. The variable types are
-defined in Table [\[symbolTable\]](#symbolTable){reference-type="ref"
-reference="symbolTable"}.
+defined in Table 1.
 
 Column 4 lists the condition (state of another variable) that either
-determines whether the variable on that line exists (yellow1 variables)
-or determines its permissible values (blue and green variables). x\[y\]
+determines whether the variable on that line exists (solid background variables)
+or determines its permissible values (italic or regular variables). x [y]
 refers to value of argument y of the variable with index x. Column 5
 lists indexes of variables that either are influenced by the variable
-(the notation -\>\[c,d\] indicates that the variable influences
+(the notation ->[c,d] indicates that the variable influences
 variables c and d) or variables that influence the variable (the
-notation \<-\[a\] indicates that variable a influences the variable). If
+notation <-[a] indicates that variable a influences the variable). If
 you are writing a control file from scratch, these dependencies
-necessitate that you specify the red variables first, followed by the
-blue (only needed if changing defaults) and then the yellow/green.
+necessitate that you specify the bold variables first, followed by the
+italic (only needed if changing defaults) and then the solid background and regular.
 
-: List of BPP control variables. The column Variable contains the
-  control file variable name, the column Values specifies using symbols
-  the format of the values (symbols defined in
-  Table [\[symbolTable\]](#symbolTable){reference-type="ref"
-  reference="symbolTable"}). The column Condition describes the
-  conditions (if any) needed for the variable to be required. An entry
-  of True in this column means that the variable is always
-  required/defined although possibly not explicitly (there may be a
-  default value). The column Dependencies lists the variables that
-  either influence the variable (\<-) or are influenced by the variable
-  (-\>) with the variables denoted using their index from column
-  Index.[]{label="variableTable"}
 
 ## BPP control file variables
 
@@ -729,7 +722,7 @@ constant).\
 `1`\
 **COMMENTS**\
 The `0` option can be used for debugging, or examining priors. When
-using option **`0`** a MCMC run produces samples from the prior for each
+using option `0`** a MCMC run produces samples from the prior for each
 variable.\
 **EXAMPLES**
 ```
@@ -854,9 +847,9 @@ finetune = 1
 
 ### 7 print
 ------------------------------------------------------------------------
-
-\
-**`print = b b b b b`**\
+```
+print = b b b b b
+```
 **DESCRIPTION**\
 Specifies what information is saved to the output files during the
 MCMC.\
@@ -870,228 +863,240 @@ locus-specific heredity scalars if those are estimated from the data;
 variable 4 specifies locus-specific gene trees; and variable 5 specifies
 locus-specific substitution-rate parameters (qmat for the $Q$ matrix,
 freqs for base frequencies, and alpha for gamma rates for sites).\
-**EXAMPLES**\
-**`print = 0 1 1 1 0`**\
-**`print = 1 1 1 1 1`**\
-**8**\
+**EXAMPLES**
+```
+print = 0 1 1 1 0
+print = 1 1 1 1 1
+```
 
+### 8 burnin
 ------------------------------------------------------------------------
-
-\
-**`burnin = +d`**\
+```
+burnin = +d
+```
 **DESCRIPTION**\
 Specifies the number of burn-in iterations that are executed in the MCMC
 run before sampling begins.\
 **VALUES**\
-**`+d`**, a positive integer specifying the number of burn-in
+`+d`, a positive integer specifying the number of burn-in
 iterations.\
 **DEPENDENCIES**\
-If **`finetune = 1`** (automatic optimization) then **`burnin`** has to
-be \>200.\
+If `finetune = 1` (automatic optimization) then `burnin` has to
+be $>200$.\
 **COMMENTS**\
-The total number of MCMC iterations is **`burnin`** +
-**`nsample \times sampfreq`**.\
-**EXAMPLES**\
-**`burnin = 100`**\
-**`burnin = 10000`**\
-**9**\
+The total number of MCMC iterations is `burnin` + `nsample` $\times$ `sampfreq`.\
+**EXAMPLES**
+```
+burnin = 100
+burnin = 10000
+```
 
+### 9 sampfreq
 ------------------------------------------------------------------------
-
-\
-**`sampfreq = +d`**\
+```
+sampfreq = +d
+```
 **DESCRIPTION**\
 Specifies the interval at which samples from the MCMC are to be written
-to the output file specified by **`mcmcfile`**.\
+to the output file specified by `mcmcfile`.\
 **VALUES**\
-**`+d`**, a positive integer specifying the interval between samples
+`+d`, a positive integer specifying the interval between samples
 from the MCMC.\
 **COMMENTS**\
-The total number of MCMC iterations is **`burnin`** +
-**`nsample \times sampfreq`**.\
-**EXAMPLES**\
-**`sampfreq = 2`**\
-**`sampfreq = 10`**\
-**10**\
+The total number of MCMC iterations is `burnin` + `nsample` $\times$ `sampfreq`.\
+**EXAMPLES**
+```
+sampfreq = 2
+sampfreq = 10
+```
 
+### 10 nsample
 ------------------------------------------------------------------------
-
-\
-**`nsample = +d`**\
+```
+nsample = +d
+```
 **DESCRIPTION**\
 Specifies the number of samples from the MCMC that are to be written to
-the output file specified by **`mcmcfile`**.\
+the output file specified by `mcmcfile`.\
 **VALUES**\
-**`+d`**, a positive integer specifying the number of MCMC samples.\
+`+d`, a positive integer specifying the number of MCMC samples.\
 **COMMENTS**\
-The total number of MCMC iterations is **`burnin`** +
-**`nsample \times sampfreq`**.\
-**EXAMPLES**\
-**`nsample = 5000`**\
-**`nsample = 25499`**\
-**11**\
+The total number of MCMC iterations is `burnin` + `nsample` $\times$ `sampfreq`.\
+**EXAMPLES**
+```
+nsample = 5000
+nsample = 25499
+```
 
+### 11 species&tree
 ------------------------------------------------------------------------
-
-\
-**`species&tree = +d s*`**\
-**`+d*`**\
-**`t`**\
+```
+species&tree = +d s*
++d*
+t
+```
 **DESCRIPTION**\
 Specifies the number of species, the species names, the maximum number
 of sequences (at any locus) for each species, and the species tree in
 Newick format (or species graph in extended Newick format in models with
 introgression).\
 **VALUES**\
-**`+d`**, a positive integer specifying the total number of species.
-**`s*`**, a list of **`+d`** strings specifying the name of each
-species. **`+d*`**, a list of **`+d`** positive integers specifying the
-maximum number of sequences (at any locus) for each species. **`t`**, a
+`+d`, a positive integer specifying the total number of species.
+`s*`, a list of `+d` strings specifying the name of each
+species. `+d*`, a list of `+d` positive integers specifying the
+maximum number of sequences (at any locus) for each species. `t`, a
 tree (or graph) in Newick format (or Newick extended format) specifying
 the relationships among species (and possibly introgression events).\
 **DEPENDENCIES**\
-The variable **`Imapfile`** must be specified only when the number of
-species $\textbf{\texttt{+d}} > 1$. The length of the boolean array
-specified for variable **`phase`** is equal to the number of species
-**`+d`**. The variable **`phiprior`** must be specified only if **`t`**
+The variable `Imapfile` must be specified only when the number of
+species `+d` > 1. The length of the boolean array
+specified for variable `phase` is equal to the number of species
+`+d`. The variable `phiprior` must be specified only if `t`
 is an introgression graph.\
 **COMMENTS**\
 See the subsection *Notation for trees and introgression graphs* for
-details on the format of **`t`**. The role of **`t`** in the MCMC
-analysis depends on the value of the **`speciestree`** variable. If
-**`speciestree=1`** the variable **`t`** specifies the starting tree for
-the MCMC analysis, otherwise if **`speciestree=0`** it is the fixed tree
+details on the format of `t`. The role of `t` in the MCMC
+analysis depends on the value of the `speciestree` variable. If
+`speciestree=1` the variable `t` specifies the starting tree for
+the MCMC analysis, otherwise if `speciestree=0` it is the fixed tree
 used for estimating parameters or the fixed guide tree for species
 delimitation.\
-**EXAMPLES**\
-**`species&tree = 4 H C G O`**\
-**`1 1 1 1`**\
-**`(((H, C), G), O);`**\
-**12**\
+**EXAMPLES**
+```
+species&tree = 4 H C G O
+1 1 1 1
+(((H, C), G), O);
+```
 
+### 12 Imapfile
 ------------------------------------------------------------------------
-
-\
-**`Imapfile = s`**\
+```
+Imapfile = s
+```
 **DESCRIPTION**\
-Sets the path/name of the Imap file to be the string **`s`**.\
+Sets the path/name of the Imap file to be the string `s`.\
 **VALUES**\
-**`s`**, a string of characters specifying the directory path and name
+`s`, a string of characters specifying the directory path and name
 of a file that contains the species/sequence map information.\
 **DEPENDENCIES**\
-The variable **`Imapfile`** must be specified only when the number of
-species defined by the **`species&tree`** variable
-$\textbf{\texttt{+d}} > 1$.\
+The variable `Imapfile` must be specified only when the number of
+species defined by the `species&tree` variable
+`+d` > 1.\
 **COMMENTS**\
-See section [4.2](#imapfile){reference-type="ref" reference="imapfile"}
-for a complete description of the Imap file format.\
-**EXAMPLES**\
-**`Imapfile = /home/foo/bar_Imap.txt`**\
-**`Imapfile = Imap.txt`**\
-**13**\
+See [Imap File](#imap-file) for a complete description of the Imap file format.\
+**EXAMPLES**
+```
+Imapfile = /home/foo/bar_Imap.txt
+Imapfile = Imap.txt
+```
 
+### 13 speciesdelimitation
 ------------------------------------------------------------------------
-
-\
-**`speciesdelimitation = b [b f*]`**\
+```
+speciesdelimitation = b [b f*]
+```
 **DESCRIPTION**\
 Specifies whether species delimitation is performed and if so specifies
 the parameters of the species delimitation rjMCMC proposal algorithm.\
 **VALUES**\
-**`0`**, specifies no species delimitation.\
-**`1 0 \epsilon`**, specifies species delimitation with rjMCMC algorithm
+`0`, specifies no species delimitation.\
+`1 0 epsilon`, specifies species delimitation with rjMCMC algorithm
 0, with parameter $\epsilon$ as specified in equations 3 and 4 of
-[@Yang2010]. Reasonable values for $\epsilon$ are 1, 2, 5, etc.\
-**`1 1 \alpha m`**, specifies rjMCMC algorithm 1, with parameters
-$\alpha$ and $m$ as specified in equations 6 and 7 of [@Yang2010].
+[Yang and Rannala 2010](https://doi.org/10.1073/pnas.0913022107). Reasonable values for $\epsilon$ are 1, 2, 5, etc.\
+`1 1 alpha m`, specifies rjMCMC algorithm 1, with parameters
+$\alpha$ and $m$ as specified in equations 6 and 7 of [Yang and Rannala 2010](https://doi.org/10.1073/pnas.0913022107).
 Reasonable values are $\alpha = 1, 1.5, 2$, etc. and $m = 0.5, 1, 2$.\
 **DEFAULT**\
-**`0`**\
+`0`\
 **DEPENDENCIES**\
-If **`speciesdelimitation = 1`** then **`speciesmodelprior`** must be
-defined.\
-**EXAMPLES**\
-**`speciesdelimitation = 1 0 2`**\
-**`speciesdelimitation = 1 1 2 1`**\
-**14**\
+If `speciesdelimitation = 1` then `speciesmodelprior` must be defined.\
+**EXAMPLES**
+```
+speciesdelimitation = 1 0 2
+speciesdelimitation = 1 1 2 1
+```
 
+### 14 speciestree
 ------------------------------------------------------------------------
-
-\
-**`speciestree = b`**\
+```
+speciestree = b
+```
 **DESCRIPTION**\
 Specifies whether the species tree is estimated or fixed in the MCMC
 analysis.\
 **VALUES**\
-**`0`**, specifies that species tree is fixed.\
-**`1`**, specifies that species tree is estimated.\
-**``**\
+`0`, specifies that species tree is fixed.\
+`1`, specifies that species tree is estimated.\
 **DEFAULT**\
-**`0`**\
+`0`\
 **DEPENDENCIES**\
-If **`speciestree = 1`** then **`speciesmodelprior`** must be defined.\
+If `speciestree = 1` then `speciesmodelprior` must be defined.\
 \
 **COMMENTS**\
 This option invokes the nearest-neighbor interchange (NNI) or
 subtree-pruning-regrafting (SPR) algorithm to propose changes to the
 species tree topology during the MCMC run.\
-**EXAMPLES**\
-**`speciestree = 1`**\
-**`speciestree = 0`**\
-**15**\
+**EXAMPLES**
+```
+speciestree = 1
+speciestree = 0
+```
 
+### 15 speciesmodelprior
 ------------------------------------------------------------------------
-
-\
-**`speciesmodelprior`**\
+```
+speciesmodelprior
+```
 **DESCRIPTION**\
 Specifies the prior distribution for rooted species trees and species
 delimitations.\
 **VALUES**\
-**`0`**, specifies equal probabilities for the labeled histories (rooted
+`0`, specifies equal probabilities for the labeled histories (rooted
 trees with the internal nodes ordered by age).\
-**`1`**, specifies equal probabilities for the rooted species trees.\
-**`2`**, specifies equal probabilities for the numbers of species ($1/s$
+`1`, specifies equal probabilities for the rooted species trees.\
+`2`, specifies equal probabilities for the numbers of species ($1/s$
 each for $1,2,\ldots,s$ species given $s$ populations) and divides the
 probability for any specific number of species among the compatible
 models (of species delimitation and species phylogeny) in proportion to
 the number of labeled histories.\
-**`3`**, specifies equal probabilities for the numbers of species ($1/s$
+`3`, specifies equal probabilities for the numbers of species ($1/s$
 each for $1,2,\ldots,s$ species given $s$ populations) and divides the
 probability for any specific number of species among the compatible
 models (of species delimitation and species phylogeny) uniformly.\
 **DEPENDENCIES**\
-The variable **`speciesmodelprior`** must be defined if either (or both)
-**`speciestree = 1`** or **`speciesdelimitation = 1`**. If
-**`speciestree = 1`** and **`speciesdelimitation = 0`** then only
-options **`speciesmodelprior = 0`** or **`speciesmodelprior = 1`** may
+The variable `speciesmodelprior` must be defined if either (or both)
+`speciestree = 1` or `speciesdelimitation = 1`. If
+`speciestree = 1` and `speciesdelimitation = 0` then only
+options `speciesmodelprior = 0` or `speciesmodelprior = 1` may
 be used.\
 **COMMENTS**\
 The priors specified by options 2 and 3 are discussed by [@Yang2014a]
 and implemented by [@Yang2015]. The prior specified by option 3 may be
 suitable when there are many populations.\
-**EXAMPLES**\
-**`speciesmodelprior = 0`**\
-**`speciesmodelprior = 3`**\
-**16**\
+**EXAMPLES**
+```
+speciesmodelprior = 0
+speciesmodelprior = 3
+```
 
+### 16 phase
 ------------------------------------------------------------------------
-
-\
-**`phase = b*`**\
+```
+phase = b*
+```
 **DESCRIPTION**\
 Specifies whether the sequence data for each species is phased.\
 **VALUES**\
-**`1`**, in position $i$ of the list indicates that data is unphased for
-species $i$ in the list of species in variable **`species&tree`**,
-otherwise **`0`** indicates it is phased.\
+`1`, in position $i$ of the list indicates that data is unphased for
+species $i$ in the list of species in variable `species&tree`,
+otherwise `0` indicates it is phased.\
 **DEFAULT**\
-**`0`**\
+`0`\
 **DEPENDENCIES**\
 The number of boolean (0,1) variables in the list must equal the number
-of species **`d+`** specified in the **`species&tree`** variable.\
+of species `d+` specified in the `species&tree` variable.\
 **COMMENTS**\
-If at position $i$ the **`phase`** variable is 1, each sequence from
+If at position $i$ the `phase` variable is 1, each sequence from
 species $i$ is treated as an unphased diploid sequence, with
 heterozygous sites represented using the ambiguity characters `YRMKSW`.
 The missing data tokens `N-?` are allowed and are all treated as ?, but
@@ -1112,47 +1117,51 @@ identical sequences. The MSC model effectively averages over different
 phase resolutions of the heterozygous sites in performing the likelihood
 calculation. The option may increase memory usage and CPU time
 considerably if many sequences exist with many heterozygote sites at a
-locus. If the **`phase`** variable for a species is 0, all sequences
+locus. If the `phase` variable for a species is 0, all sequences
 from that species are treated as resolved haplotype sequences, and
 ambiguities are interpreted in the usual way. For example, an ambiguity
 code `Y` at a position is interpreted to mean that one sequence exists
 with an uncertain nucleotide at that position that is either a T or a C.
 The program does not allow some sequences from a species to be phased
 and other sequences from that same species to be unphased.\
-**EXAMPLES**\
-**`phase = 0 0 0 0 1`**\
-**`phase = 1 1 1 1 1`**\
-**17**\
+**EXAMPLES**
+```
+phase = 0 0 0 0 1
+phase = 1 1 1 1 1
+```
 
+### 17 nloci
 ------------------------------------------------------------------------
-
-\
-**`nloci = +d`**\
+```
+nloci = +d
+```
 **DESCRIPTION**\
 Specifies the number of loci present in the sequence data file specified
-by variable **`seqfile`** that will be analysed.\
+by variable `seqfile` that will be analysed.\
 **VALUES**\
-**`+d`**, a positive integer specifying the number of loci to be
+`+d`, a positive integer specifying the number of loci to be
 analyzed.\
 **DEFAULT**\
-If **`nloci`** is not specified, all the loci present in the sequence
-file specified by **`seqfile`** will be analysed.\
+If `nloci` is not specified, all the loci present in the sequence
+file specified by `seqfile` will be analysed.\
 **DEPENDENCIES**\
-**`nloci`** must be less than or equal to the number of loci available
-in the sequence file specified by **`seqfile`**.\
+`nloci` must be less than or equal to the number of loci available
+in the sequence file specified by `seqfile`.\
 **COMMENTS**\
-If **`nloci`** is less than the number of loci present in the file
-specified by **`seqfile`** only the first **`nloci`** present in that
-file wil be analysed.\
-**EXAMPLES**\
-**`nloci = 1`**\
-**`nloci = 2000`**\
-**18**\
+If `nloci` is less than the number of loci present in the file
+specified by `seqfile` only the first `nloci` present in that
+file will be analysed.\
+**EXAMPLES**
+```
+nloci = 1
+nloci = 2000
+```
 
+### 18 model
 ------------------------------------------------------------------------
-
-\
-**`model = s [s]`**\
+```
+model = s [s]
+```
 **DESCRIPTION**\
 Specifies the DNA substitution model (or amino acid substitution model)
 that will be used. For DNA sequences the simplest (default) model that
@@ -1164,65 +1173,67 @@ available. If a model other than `Custom` is specified it will apply to
 all loci. If `Custom filename` is specified, an additional file
 `filename` must be provided that contains one or more lines with the
 format:
-
-    loci_indices data_type model
-
+```
+loci_indices data_type model
+```
 where `loci_indices` is an index or range of indexes for loci (indexed
 according to their order of occurrence in the sequence data file),
 `data_type` is either `DNA` or `AA`, and model specifies the
 substitution model variable for the indexed loci as described above. For
 example, the entry
-
-    1-10 DNA JC69
-    11 AA DAYHOFF
-
+```
+1-10 DNA JC69
+11 AA DAYHOFF
+```
 specifies that loci 1 to 10 comprise DNA sequences that will have the
 `JC69` model applied to them, while locus 11 is an amino acid sequence
 that will have the `DAYHOFF` model applied to it.\
 **VALUES**\
-For DNA sequences: **`JC69`**, **`K80`**, **`F81`**, **`HKY`**,
-**`T92`**, **`TN93`**, **`F84`**, **`GTR`**.\
-For amino acid sequences: **`DAYHOFF`**, **`LG`**, **`DCMUT`**,
-**`JTT`**, **`MTREV`**, **`WAG`**, **`RTREV`**, **`CPREV`**, **`VT`**,
-**`BLOSUM62`**, **`MTMAM`**, **`MTART`**, **`MTZOA`**, **`PMB`**,
-**`HIVB`**, **`HIVW`**, **`JTTDCMUT`**, **`FLU`**, and **`STMTREV`**.\
-Among-locus model variation: **`Custom filename`**.\
+For DNA sequences: `JC69`, `K80`, `F81`, `HKY`,
+`T92`, `TN93`, `F84`, `GTR`.\
+For amino acid sequences: `DAYHOFF`, `LG`, `DCMUT`,
+`JTT`, `MTREV`, `WAG`, `RTREV`, `CPREV`, `VT`,
+`BLOSUM62`, `MTMAM`, `MTART`, `MTZOA`, `PMB`,
+`HIVB`, `HIVW`, `JTTDCMUT`, `FLU`, and `STMTREV`.\
+Among-locus model variation: `Custom filename`.\
 **DEFAULT**\
-**`JC69`**\
+`JC69`\
 **DEPENDENCIES**\
-If **`model = GTR`** the variables **`Qrates`** and **`basefreqs`** can
+If `model = GTR` the variables `Qrates` and `basefreqs` can
 be optionally defined which provide priors on the rate matrix and base
 frequencies, respectively (default priors will be used otherwise).\
-**EXAMPLES**\
-**`model = GTR`**\
-**`model = CPREV`**\
-**`model = Custom models.txt`**\
-**19**\
+**EXAMPLES**
+```
+model = GTR
+model = CPREV
+model = Custom models.txt
+```
 
+### 19 Qrates
 ------------------------------------------------------------------------
-
-\
-**`Qrates = b +f +f +f +f +f +f`**\
+```
+Qrates = b +f +f +f +f +f +f
+```
 **DESCRIPTION**\
 Specifies whether the exchangeability parameters in the GTR model are
 fixed or variable and either their fixed values or prior relative mean
 values.\
 **VALUES**\
-**`b`**, specifies either fixed (1) or variable (0) exchangeability
+`b`, specifies either fixed (1) or variable (0) exchangeability
 parameters in the GTR model.\
-**`+f +f +f +f +f +f`**, specify the exchangeability parameters in the
+`+f +f +f +f +f +f`, specify the exchangeability parameters in the
 order $a, b, c, d, e, f$ for TC, TA, TG, CA, CG, and AG, as described in
 @Yang1994a.\
 **DEFAULT**\
-**`0 1 2 1 1 2 1`**\
+`0 1 2 1 1 2 1`\
 **DEPENDENCIES**\
-The variable **`Qrates`** is defined only if **`model = GTR`**.\
+The variable `Qrates` is defined only if `model = GTR`.\
 **COMMENTS**\
 Two example cases are discussed here with either fixed, or variable
 rates. The following specifies fixed rates:
-
-    Qrates = 1  2 1 1 1 1 2
-
+```
+Qrates = 1  2 1 1 1 1 2
+```
 This specifies fixed rates at $a = 2, b = c = d = e = 1$ and $f = 2$, so
 that the transition rate is twice as high as the transversion rate, and
 the model corresponds to K80 or HKY. Note that only the relative rates
@@ -1230,9 +1241,9 @@ matter, because the rate matrix ($Q$) is scaled so that the average rate
 (over the base frequencies) is 1 and branch lengths are measured in the
 expected number of mutations/substitutions per site. Nevertheless the
 program expects six rate parameters.
-
-    Qrates = 0  10 5 5 5 5 10 
-
+```
+Qrates = 0  10 5 5 5 5 10 
+```
 This specifies variable rates with a prior on $a, b, c, d, e$ that is a
 Dirichlet distribution for every locus. The above specifies Dir(10, 5,
 5, 5, 5, 10), with parameters
@@ -1244,45 +1255,49 @@ $\alpha_a/\alpha$ with
 $\alpha = \alpha_a + \alpha_b + \alpha_c + \alpha_d + \alpha_e +
 \alpha_f$. This specifies an average transition/transversion rate ratio
 of 2 (if base frequencies are all fixed at $\frac{1}{4}$).\
-**EXAMPLES**\
-**`Qrates = 1 2 1 1 1 1 2`**\
-**`Qrates = 0 1 1 1 1 1 1`**\
-**20**\
+**EXAMPLES**
+```
+Qrates = 1 2 1 1 1 1 2
+Qrates = 0 1 1 1 1 1 1
+```
 
+### 20 basefreqs
 ------------------------------------------------------------------------
-
-\
-**`basefreqs = b +f +f +f +f`**\
+```
+basefreqs = b +f +f +f +f
+```
 **DESCRIPTION**\
 Specifies whether the base frequency parameters are fixed or variable
 and either their fixed values or prior relative mean values.\
 **VALUES**\
-**`b`**, specifies either fixed (1) or variable (0) base frequency
+`b`, specifies either fixed (1) or variable (0) base frequency
 parameters in the GTR model.\
-**`+f +f +f +f`**, specify the base frequency parameters in the order
+`+f +f +f +f`, specify the base frequency parameters in the order
 TCAG.\
 **DEFAULT**\
-**`0 1 1 1 1`**\
+`0 1 1 1 1`\
 **DEPENDENCIES**\
-The variable **`basefreqs`** is defined only if **`model = GTR`**.\
+The variable `basefreqs` is defined only if `model = GTR`.\
 **COMMENTS**\
 The parameters $\pi_T, \pi_C, \pi_A, \pi_G$ can be either fixed or
 variable with a prior specified by the Dirichlet distribution with
 $\alpha$ parameters specifying the relative mean frequencies.\
-**EXAMPLES**\
-**`basefreqs = 1 0.15 0.35 0.15 0.35 `**\
-**`basefreqs = 0 10 10 10 10 `**\
-**21**\
+**EXAMPLES**
+```
+basefreqs = 1 0.15 0.35 0.15 0.35
+basefreqs = 0 10 10 10 10
+```
 
+### 21 alphaprior
 ------------------------------------------------------------------------
-
-\
-**`alphaprior = f f +d `**\
+```
+alphaprior = f f +d
+```
 **DESCRIPTION**\
 Specifies the prior probability density for the shape parameter
 controlling the pattern of among-site rate variation.\
 **VALUES**\
-**`f f +d`**, specify the $\alpha_p$ and $\beta_p$ parameters of the
+`f f +d`, specify the $\alpha_p$ and $\beta_p$ parameters of the
 prior on the Gamma shape parameter and the number of rate categories
 ncatG, respectively.\
 **DEFAULT**\
@@ -1297,67 +1312,71 @@ in the approximation -- more rate categories provide a better
 approximation but incur greater computational expense. A value for ncatG
 of 4 is recommended. The prior on $\alpha$ is also a Gamma distribution
 with parameters $\alpha_p$ and $\beta_p$. The variance and mean of the
-prior on $\alpha$ are: $$\begin{aligned}
-  \textrm{Mean}(\alpha) & = & \frac{\alpha_p}{\beta_p}, \nonumber \\
-  \textrm{Var}(\alpha) & = & \frac{\alpha_p}{\beta_p^2} \nonumber\end{aligned}$$
-**EXAMPLES**\
-**`alphaprior = 1 1 4`**\
-**22**\
+prior on $\alpha$ are: 
+$$ \textrm{Mean}(\alpha) = \frac{\alpha_p}{\beta_p}, $$
+$$ \textrm{Var}(\alpha) = \frac{\alpha_p}{\beta_p^2} $$
+**EXAMPLES**
+```
+alphaprior = 1 1 4
+```
 
+### 22 cleandata
 ------------------------------------------------------------------------
-
-\
-**`cleandata = b`**\
+```
+cleandata = b
+```
 **DESCRIPTION**\
 Specifies whether columns in the alignment which have gaps or ambiguity
 characters will be removed prior to analysis, or will instead be
 retained for use in the likelihood calculation.\
 **VALUES**\
-**`0`**, specifies that columns in the alignment which have gaps or
+`0`, specifies that columns in the alignment which have gaps or
 ambiguity characters will be treated as missing data and used in the
 likelihood calculation.\
-**`1`**, specifies the removal of columns in the alignment which have
+`1`, specifies the removal of columns in the alignment which have
 gaps or ambiguity characters.\
 **DEFAULT**\
-**`0`**\
-**EXAMPLES**\
-**`cleandata = 1`**\
-**`cleandata = 0`**\
-**23**\
+`0`\
+**EXAMPLES**
+```
+cleandata = 1
+cleandata = 0
+```
 
+### 23 thetaprior
 ------------------------------------------------------------------------
-
-\
-**`thetaprior = s [(f*, f f s)] `**\
+```
+thetaprior = s [(f*, f f s)]
+```
 **DESCRIPTION**\
 Specifies the distribution model and parameters of the prior
 distribution on the contemporary and ancestral population parameters
 $\theta$ and whether the MCMC integrates over the parameters or the
 integration is instead performed analytically.\
 **VALUES**\
-**`s`**, specifies the form of the prior distribution on theta and
+`s`, specifies the form of the prior distribution on theta and
 should be either `invgamma`, `gamma` or `beta` to specify either an
 inverse gamma, gamma, or beta distribution, respectively.
-**`[(f*, f f s)]`**, specifies the parameters of the prior distribution.
+`[(f*, f f s)]`, specifies the parameters of the prior distribution.
 The form for the parameters depends on the type of distribution
 specified in the first argument. The permissible combinations of
 distributions and parameters are:
-
+```
     invgamma a b
     invgamma a b e
-
+```
 which specifies an inverse gamma prior with $\alpha$ and $\beta$
 parameters a and b, respectively. The first entry specifies that
 $\theta$s are integrated over analytically and the second entry (with
 trailing e) specifies that $\theta$s are estimated.
-
+```
     gamma a b
-
+```
 which specifies a gamma prior with $\alpha$ and $\beta$ parameters a and
 b, respectively.
-
+```
     beta p q l u
-
+```
 which specifies a beta prior constrained to the interval $(l,u)$ with
 parameters p and q, respectively. All the distributions above, except
 the inverse Gamma distribution (without the e argument) integrate over
@@ -1365,10 +1384,10 @@ the $\theta$ parameters numerically as part of the MCMC, estimating the
 posterior distribution of $\theta$ for each population.\
 **COMMENTS**\
 The inverse-gamma prior `invgamma a b`, where a and b are the parameters
-$\alpha$ and $\beta$, has mean and variance: $$\begin{aligned}
-  \textrm{Mean}(\theta) & = & \frac{\beta}{\alpha - 1}, \nonumber \\
-    \textrm{Var}(\theta) & = & \frac{\beta^2}{(\alpha - 1)^2 (\alpha - 2)}. \nonumber\end{aligned}$$
-For example, if $\alpha=3$ $\beta=0.002$ the mean is
+$\alpha$ and $\beta$, has mean and variance: 
+$$ \textrm{Mean}(\theta) = \frac{\beta}{\alpha - 1}, $$
+$$ \textrm{Var}(\theta) = \frac{\beta^2}{(\alpha - 1)^2 (\alpha - 2)}. $$
+For example, if $\alpha=3$ and $\beta=0.002$ the mean is
 $0.002/(3 – 1) = 0.001$ (one variable site per kb on average). Note that
 all $\theta$ parameters in the MSC model (for both modern species and
 extinct ancestral species) are assigned the same specified prior
@@ -1381,9 +1400,9 @@ This typically leads to improved mixing of the MCMC. However, with this
 option, the posterior of the $\theta$ parameters will not be produced.
 To estimate the $\theta$ parameters when using an inverse gamma prior,
 add the letter e (or E) on the line, as follows
-
+```
     thetaprior = 3 0.002 e
-
+```
 Whether $\theta$s are integrated out or estimated, other results (such
 as the posterior probability of species trees or species-delimitation
 models) should be identical if the same prior is used. The analytical
@@ -1391,55 +1410,56 @@ integration of $\theta$ is only possible with an inverse gamma prior
 distribution, if any other prior is used the $\theta$s are automatically
 estimated and the E flag is not needed and should not be used. The gamma
 prior `gamma a b`, where a and b are the parameters $\alpha$ and
-$\beta$, has mean and variance: $$\begin{aligned}
-  \textrm{Mean}(\theta) & = & \frac{\alpha}{\beta}, \nonumber \\
-  \textrm{Var}(\theta) & = & \frac{\alpha}{\beta^2}. \nonumber\end{aligned}$$
+$\beta$, has mean and variance: 
+$$ \textrm{Mean}(\theta) = \frac{\alpha}{\beta}, $$
+$$ \textrm{Var}(\theta) = \frac{\alpha}{\beta^2}. $$
 For example, if $\alpha=0.001$ and $\beta=1$ the mean is
 $0.001/1 = 0.001$ (one variable site per kb on average). The beta prior
-`beta p q l u` has mean and variance: $$\begin{aligned}
-  \textrm{Mean}(\theta) & = & \frac{p u + q l}{p + q}, \nonumber \\
-  \textrm{Var}(\theta) & = & \frac{p q (u - l)^2}{(p + q)^2 (p + q + 1)}. \nonumber                              \end{aligned}$$
+`beta p q l u` has mean and variance: 
+$$ \textrm{Mean}(\theta) = \frac{p u + q l}{p + q}, $$
+$$ \textrm{Var}(\theta) = \frac{p q (u - l)^2}{(p + q)^2 (p + q + 1)}. $$
 For example, with `beta 2 18 1e-6 0.1` the mean is
 $[2(0.1)+18(10^{-6})]/[2+18] = 0.0100009$ (10 variable sites per kb on
 average),\
-**EXAMPLES**\
-**`thetaprior = invgamma 3 0.002`**\
-**`thetaprior = invgamma 4 0.001 e`**\
-**`thetaprior = beta 2 18 1e-6 0.1`**\
-**`thetaprior = beta 2 18 1e-6 0.01`**\
-**`thetaprior = beta 1 10 0.0001 0.2`**\
-**`thetaprior = gamma 0.001 1`**\
-**24**\
+**EXAMPLES**
+```
+thetaprior = invgamma 3 0.002
+thetaprior = invgamma 4 0.001 e
+thetaprior = beta 2 18 1e-6 0.1
+thetaprior = beta 2 18 1e-6 0.01
+thetaprior = beta 1 10 0.0001 0.2
+thetaprior = gamma 0.001 1
+```
 
+### 24 tauprior 
 ------------------------------------------------------------------------
-
-\
-**`tauprior = s f f`**\
+```
+tauprior = s f f
+```
 **DESCRIPTION**\
 Specifies the prior probability distribution of the divergence time
 parameter for the root in the species tree.\
 **VALUES**\
-**`s f f`**, specifies either the gamma or inverse gamma prior
+`s f f`, specifies either the gamma or inverse gamma prior
 distribution and the $\alpha$ and $\beta$ parameters, respectively for
 $\tau_0$, the divergence time parameter for the root in the species
 tree.
-
+```
     gamma a b
     invgamma a b
-
+```
 specifies a gamma distribution, or an inverse gamma distribution,
 respectively with a and b to be the parameters $\alpha$ and $\beta$,
 respectively.\
 **COMMENTS**\
 If the specified prior on $\tau_0$, the age of the root of the tree is
 an inverse-gamma distribution IG($\alpha, \beta$) with $\alpha > 2$ the
-mean and variance are: $$\begin{aligned}
-  \textrm{Mean}(\tau_0) & = & \frac{\beta}{\alpha - 1}, \nonumber \\
-  \textrm{Var}(\tau_0) & = & \frac{\beta^2}{(\alpha - 1)^2 (\alpha - 2)}. \nonumber\end{aligned}$$
+mean and variance are: 
+$$ \textrm{Mean}(\tau_0) = \frac{\beta}{\alpha - 1}, $$
+$$ \textrm{Var}(\tau_0) = \frac{\beta^2}{(\alpha - 1)^2 (\alpha - 2)}. $$
 If the prior is a gamma distribution the mean and variance are:
-$$\begin{aligned}
-  \textrm{Mean}(\tau_0) & = & \frac{\alpha}{\beta}, \nonumber \\
-  \textrm{Var}(\tau_0) & = & \frac{\alpha}{\beta^2}. \nonumber\end{aligned}$$
+$$ \textrm{Mean}(\tau_0) = \frac{\alpha}{\beta}, $$
+$$ \textrm{Var}(\tau_0) = \frac{\alpha}{\beta^2}. $$
 The remaining species divergence times are generated from the uniform
 Dirichlet distribution [@Yang2010 eq. 2]. As an example, suppose that
 `tauprior = 3 0.03` specifies the prior for $\tau_0$, the divergence
@@ -1448,59 +1468,61 @@ then $0.03/(3 – 1) = 0.015$ (which means 1.5% of sequence divergence
 between the root of the species tree and the present time). If the
 mutation rate is $10^{–9}$ mutations/site/year, this distance will
 translate to an absolute prior mean divergence time of 15 MY.\
-**EXAMPLES**\
-**`tauprior = invgamma 3 0.03`**\
-**`tauprior = gamma 0.01 1`**\
-**25**\
+**EXAMPLES**
+```
+tauprior = invgamma 3 0.03
+tauprior = gamma 0.01 1
+```
 
+### 25 phiprior
 ------------------------------------------------------------------------
-
-\
-**`phiprior = f f`**\
+```
+phiprior = f f
+```
 **DESCRIPTION**\
 Specifies the parameters of the prior distribution on $\varphi$, the
 introgression probability under the MSci model.\
 **VALUES**\
-**`f f`**, specify the parameters $\alpha$ and $\beta$, respectively, of
+`f f`, specify the parameters $\alpha$ and $\beta$, respectively, of
 the beta distribution prior $\textrm{B}(\alpha,\beta)$ for $\varphi$.\
 **DEPENDENCIES**\
-If the **`species&tree`** variable **`t`** specifies a tree with
-introgression nodes then **`phiprior`** must be defined.\
+If the `species&tree` variable `t` specifies a tree with
+introgression nodes then `phiprior` must be defined.\
 **COMMENTS**\
 The introgression probability $\varphi$ takes values on the interval
 $(0,1)$ and the prior distribution for $\varphi$ is assumed to be beta
 $\textrm{B}(\alpha, \beta)$ which has mean and variance:
-$$\begin{aligned}
-  \textrm{Mean}(\varphi) & = & \frac{\alpha}{\alpha+\beta}, \nonumber \\
-  \textrm{Var}(\varphi) & = & \frac{\alpha \beta}{(\alpha + \beta)^2 (\alpha + \beta + 1)}. \nonumber\end{aligned}$$
+$$ \textrm{Mean}(\varphi) = \frac{\alpha}{\alpha+\beta}, $$
+$$ \textrm{Var}(\varphi) = \frac{\alpha \beta}{(\alpha + \beta)^2 (\alpha + \beta + 1)}. $$
 For example, `phiprior = 1 1` specifies the beta prior
-$\textrm{B}(\alpha,\beta)$ with $\alpha = 1$ and $\beta
-= 1$ for $\varphi$, which has a mean of $1/2$ and a variance of $1/12$.\
-**EXAMPLES**\
-**`phiprior = 1 1`**\
-**`phiprior = 1.5 1.5`**\
-**26**\
+$\textrm{B}(\alpha,\beta)$ with $\alpha = 1$ and $\beta = 1$ for $\varphi$, which has a mean of $1/2$ and a variance of $1/12$.\
+**EXAMPLES**
+```
+phiprior = 1 1
+phiprior = 1.5 1.5
+```
 
+### 26 locusrate
 ------------------------------------------------------------------------
-
-\
-**`locusrate = +d[(f f f s, s)]`**\
+```
+locusrate = d+[(f f f s, s)]
+```
 **DESCRIPTION**\
 Specifies the model of substitution rate variation among loci, as well
 as the parameters, and the prior on the parameters of the model.\
 **VALUES**\
-**`d+[(f f f s, s)]`**, specifies the model and parameters. The variable
+`d+[(f f f s, s)]`, specifies the model and parameters. The variable
 d+ takes one of 3 possible values with different numbers of additional
 variables depending on d+. The permissible combinations are:
 
-  **d+**   **\[args\]**                                                            **Description**
-  -------- ----------------------------------------------------------------------- ------------------------------------
-  0                                                                                Loci have same rate
-                                                                                   
-  1        f f f s                                                                 Locus rates variable and estimated
-           $\alpha_{\bar{\mu}} \,\, \beta_{\bar{\mu}} \,\, \alpha_{\mu_i}$ prior   
-  2        s                                                                       Locus rates variable and specified
-           Filename with locus rates                                               
+| **d+** | **[args]**                                                          | **Description**                    |
+|--------|-----------------------------------------------------------------------|------------------------------------|
+| 0      |                                                                       | Loci have identical rates                |
+| 1      | f f f s                                                               | Locus rates variable and estimated |
+|        | $\alpha_{\bar{\mu}} \,\, \beta_{\bar{\mu}} \,\, \alpha_{\mu_i}$ prior |                                    |
+| 2      | s                                                                     | Locus rates variable and specified |
+|        | Filename of file containing locus rates                               |                                    |
+
 
 where $\alpha_{\bar{\mu}}$ and $\beta_{\bar{\mu}}$ are the parameters of
 the Gamma distribution prior on the average rate among loci $\bar{\mu}$
@@ -1510,7 +1532,7 @@ for a conditional iid (hierarchical) prior on $\mu_i$ or `dir` for a
 Gamma-Dirichlet prior. The prior variable is optional, if it is not
 specified `iid` is used.\
 **DEFAULT**\
-**`0`**\
+`0`\
 **DEPENDENCIES**\
 If both the `prior` option for the variable `locusrate` and the `prior`
 option for the variable `clock` are set, they should take the same
@@ -1536,10 +1558,10 @@ returns, as the number of loci (nloci). The program re-scales those
 rates so that the average across all loci is 1 and then use those
 relative rates as fixed constants. Specifically the mean rate across
 loci ($\bar{\mu}$) is assigned a gamma prior:
-$$\bar{\mu} = \mathrm{G}(\alpha_{\bar{\mu}},\beta_{\bar{\mu}}),$$ with
-mean and variance $$\begin{aligned}
-  \textrm{Mean}(\bar{\mu}) & = & \frac{\alpha_{\bar{\mu}}}{\beta_{\bar{\mu}}}, \nonumber \\
-  \textrm{Var}(\bar{\mu}) & = & \frac{\alpha_{\bar{\mu}}}{\beta_{\bar{\mu}}^2}. \nonumber \end{aligned}$$
+$$\bar{\mu} = \mathrm{G}(\alpha_{\bar{\mu}},\beta_{\bar{\mu}}),$$ 
+with mean and variance:
+$$ \textrm{Mean}(\bar{\mu}) = \frac{\alpha_{\bar{\mu}}}{\beta_{\bar{\mu}}}, $$
+$$ \textrm{Var}(\bar{\mu}) = \frac{\alpha_{\bar{\mu}}}{\beta_{\bar{\mu}}^2}.$$
 When there are no fossil calibrations in the species tree, the rates
 should all be relative. In this case we suggest fixing
 $\alpha_{\bar{\mu}}=\beta_{\bar{\mu}}=0$ (with 0 causing the program to
@@ -1569,18 +1591,20 @@ the population size parameter ($\theta$) for the root node on the
 species tree [@Burgess2008]. The $L$ locus rates ($\mu_i$) are
 parameters in the model. If $\alpha_{\bar{\mu}} > 0$, the mean rate
 ($\bar\mu$) is a parameter as well.\
-**EXAMPLES**\
-**`locusrate = 0`**\
-**`locusrate = 2 rates.txt`**\
-**`locusrate = 1 0 0 2`**\
-**`locusrate = 1 2 3 2 dir`**\
-**`locusrate = 1 1 1 1 iid`**\
-**27**\
+**EXAMPLES**
+```
+locusrate = 0
+locusrate = 2 rates.txt
+locusrate = 1 0 0 2
+locusrate = 1 2 3 2 dir
+locusrate = 1 1 1 1 iid
+```
 
+### 27 clock
 ------------------------------------------------------------------------
-
-\
-**clock = +d \[f f f s s\]**\
+```
+clock = +d [f f f s s]
+```
 **DESCRIPTION**\
 Specifies whether a strict molecular clock (equal substitution rates
 among lineages) is used or instead a specific variable clock model
@@ -1588,10 +1612,10 @@ among lineages) is used or instead a specific variable clock model
 clock model is specified, the priors on the parameters of the variable
 clock model are also specified.\
 **VALUES**\
-**`+d`**, specifies a strict clock (1), a variable clock with
+`+d`, specifies a strict clock (1), a variable clock with
 independent rates among branches (2), or a variable clock with
 autocorrelated rates between ancestral and descendent branches (3).\
-**`f f f s s`**, are required when `clock =` 2 or 3 and specify
+`f f f s s`, are required when `clock =` 2 or 3 and specify
 respectively the parameters $\alpha_{\bar{\nu}}$, $\beta_{\bar{\nu}}$
 and $\alpha_{\nu_i}$, the prior distribution for the locus rate
 ($\mu_i$) which is either `dir` for Dirichlet or `iid` for conditional
@@ -1607,7 +1631,7 @@ of the distribution of $\mu_i$ given the mean rate $\bar\mu$ when
 modeling among-locus rate variation; see notes above about the
 `locusrate` variable.\
 **DEFAULT**\
-**`1`**\
+`1`\
 **DEPENDENCIES**\
 If both the `prior` option for the variable `locusrate` and the `prior`
 option for the variable `clock` are set, they should take the same
@@ -1689,16 +1713,18 @@ $\alpha_{\bar{\nu}} = 10$ and $\beta_{\bar{\nu}} = 100$, the prior mean
 will be 0.1. Thus, for the log-normal model $\nu = 0.5$ represents a
 serious violation of the clock while $\nu < 0.1$ represents only a
 slight violation.\
-**EXAMPLES**\
-**`clock = 1`**\
-**`clock = 2 10.0 100.0 5.0 dir LN`**\
-**`clock = 3 10.0 50.0 3.0 dir G`**\
-**28**\
+**EXAMPLES**
+```
+clock = 1
+clock = 2 10.0 100.0 5.0 dir LN
+clock = 3 10.0 50.0 3.0 dir G
+```
 
+### 28 heredity
 ------------------------------------------------------------------------
-
-\
-**`heredity = +d [(f f, s, )]`**\
+```
+heredity = +d [(f f, s, )]
+```
 **DESCRIPTION**\
 Specifies whether proportional differences exist between all $\theta$
 values for different loci, and if so whether the proportionality
@@ -1706,18 +1732,18 @@ multipliers (called inheritance scalars) are estimated from the data, or
 set to specified fixed values. If inheritance scalars are estimated, the
 parameters of the prior also must be specified.\
 **VALUES**\
-**`+d`**, specifies whether no differences in $\theta$ exist among loci
+`+d`, specifies whether no differences in $\theta$ exist among loci
 (0), proportional differences exist and inheritance scalars are
 estimated (1), or proportional differences exist and inheritance scalars
 are fixed to specified values (2).\
-**`f f`**, is only specified when `+d` is 1 and specifies the $\alpha$
+`f f`, is only specified when `+d` is 1 and specifies the $\alpha$
 and $\beta$ parameters, respectively, of the Gamma prior on the scalar
 $s_i$ for locus $i$.\
-**`s`**, is only specified when `+d` is 2 and specifies the name of a
+`s`, is only specified when `+d` is 2 and specifies the name of a
 file containing $L$ (number of loci) heredity scalars (which must be
 positive numbers) separated by spaces or linebreaks.\
 **DEFAULT**\
-**`0`**\
+`0`\
 **COMMENTS**\
 `heredity = 0` is the default and constrains $\theta$ to be equal across
 loci. `heredity = 1` or `2` specifies two models that allow $\theta$ to
@@ -1734,31 +1760,33 @@ BPP implements two options for allowing such variations.
 The first option (`heredity = 1`) specifies that locus-specific
 inheritance scalars $s_i$ be estimated, using a Gamma prior with
 parameters $\alpha$ and $\beta$ specified by the user. The prior mean
-and variance of $s_i$ are $$\begin{aligned}
-  \textrm{Mean}(s_i) & = & \frac{\alpha}{\beta}, \nonumber \\
-  \textrm{Var}(s_i) & = & \frac{\alpha}{\beta^2}. \nonumber \end{aligned}$$
+and variance of $s_i$ are:
+$$ \textrm{Mean}(s_i) = \frac{\alpha}{\beta}, $$
+$$ \textrm{Var}(s_i) = \frac{\alpha}{\beta^2}.$$
 For example, `(heredity = 1 4 4)` specifies a Gamma prior
 $\textrm{G}(4, 4)$, with mean $4/4 = 1$ and variance $1/4$, for the
 inheritance scalar at each locus. The MCMC then generates the posterior
 distribution of $s_i$ for each locus. The second option (`heredity = 2`)
 allows the user to specify the $s_i$ in a file so they remain fixed
 constants during the MCMC run.\
-**EXAMPLES**\
-**`heredity = 0`**\
-**`heredity = 1 4 4`**\
-**`heredity = 2 scalars.txt`**\
-**29**\
+**EXAMPLES**
+```
+heredity = 0
+heredity = 1 4 4
+heredity = 2 scalars.txt
+```
 
+### 29 checkpoint
 ------------------------------------------------------------------------
-
-\
-**`checkpoint = +d [(+d)]`**\
+```
+checkpoint = +d [(+d)]
+```
 **DESCRIPTION**\
 Specifies whether one or more checkpoint files are created to allow the
 BPP program to resume using the current state of the MCMC at the
 iteration during which the checkpoint file was created.\
 **VALUES**\
-**`+d[(+d)]`**, specifies the iteration at which the first checkpoint
+`+d[(+d)]`, specifies the iteration at which the first checkpoint
 file is created (first argument) and how frequently checkpoint files are
 subsequently created (second optional argument).\
 **DEFAULT**\
@@ -1770,41 +1798,45 @@ checkpoint file (the first checkpoint file is labeled 1, the second 2,
 and so on). To resume execution of the program starting from a
 checkpoint use the BPP `–resume` switch followed by the checkpoint file
 name. For example, `bpp –resume outrun1.1.chk`.\
-**EXAMPLES**\
-**`checkpoint = 100000`**\
-**`checkpoint = 100000 10000`**\
-**30**\
+**EXAMPLES**
+```
+checkpoint = 100000
+checkpoint = 100000 10000
+```
 
+### 30 constraintfile
 ------------------------------------------------------------------------
-
-\
-**`constraintfile = s`**\
+```
+constraintfile = s
+```
 **DESCRIPTION**\
 Specifies the name of a file containing information for placing
 topological constraints on inferred trees and specifying outgroups for
 tree rooting.\
 **VALUES**\
-**`s`**, a string specifying the name of the constraint file.\
+`s`, a string specifying the name of the constraint file.\
 **DEFAULT**\
 If `constraintfile` is undefined no constraints or outgroups are used in
 the analysis.\
-**EXAMPLES**\
-**`constraintfile = myconstraints.txt`**\
-**31**\
+**EXAMPLES**
+```
+constraintfile = myconstraints.txt
+```
 
+### 31 threads
 ------------------------------------------------------------------------
-
-\
-**`threads = +d [+d +d]`**\
+```
+threads = +d [+d +d]
+```
 **DESCRIPTION**\
 Specifies the number of CPU threads to be used and optionally the
 specific threads to be used.\
 **VALUES**\
-**`+d` \[+d +d\]**, either 1 or 3 positive integers. A single integer
+`+d [+d +d\]`, either 1 or 3 positive integers. A single integer
 argument specifies the number of threads to use. If three integers are
 given the first specifies the number of threads, the second specifies
 the index of the first thread used and the third specifies the
-increment. For example, **`12 4 1`** specifies that 12 threads should be
+increment. For example, `12 4 1` specifies that 12 threads should be
 used, the first with index 4 and incrementing by one so that threads
 4-15 are used.\
 **DEFAULT**\
@@ -1813,33 +1845,28 @@ different threads when possible.\
 **DEPENDENCIES**\
 The number of specified threads cannot exceed the number of loci
 specified.\
-**EXAMPLES**\
-**`threads = 4`**\
-**`threads = 8 4 1`**\
+**EXAMPLES**
+```
+threads = 4
+threads = 8 4 1
+```
 
-### Example control file {#examplecontrolfile}
+## Example control file
 
 To examine the structure of a typical BPP control file, we consider the
 example file `A00.bpp.ctl` contained in the BPP distribution
-subdirectory `data/frogs`. The goal here is to provide an example of a
+subdirectory `examples/frogs`. The goal here is to provide an example of a
 correctly formatted control file and briefly explain the syntax and
 meaning of specified variables, as well as proposing some conventions
 for writing optional comments in control files. An exhaustive
 description of all control file variables, their effects, and
 permissible values is provided in the definitions of
-section [4.4.1](#controlfilevariables){reference-type="ref"
-reference="controlfilevariables"} and
-Table [\[variableTable\]](#variableTable){reference-type="ref"
-reference="variableTable"}. In depth descriptions of specific model and
-prior choices can be found in
-Chapters [5](#substitutions){reference-type="ref"
-reference="substitutions"}, and [6](#introgression){reference-type="ref"
-reference="introgression"} Control files illustrating the 4 methods of
-analysis A00, A01, A10 and A11 are found in
-Chapter [8](#analysismethods){reference-type="ref"
-reference="analysismethods"} The content of the control file
-`A00.bpp.ctl` is displayed below:
-
+[BPP Control File Variables](#bpp-control-file-variables). 
+In depth descriptions of specific model and prior choices can be found in
+[Substitution Models](#substitution-models), [Introgression Models](#introgression-models), and [Isolation with Migration Models](). 
+Control files illustrating the 4 methods of analysis A00, A01, A10 and A11 are found in
+[Methods of Analysis](#methods-of-analysis). The content of the control file `A00.bpp.ctl` is displayed below:
+```
     seed =  -1
 
     seqfile = frogs.txt
@@ -1887,7 +1914,7 @@ reference="analysismethods"} The content of the control file
     sampfreq = 2
 
     nsample = 100000
-
+```
 **A comment about comments**\
 Optional comments may be added to the control file. If either a '\#' or
 a '\*' symbol occurs on a line, everything following the symbol up to
@@ -1908,17 +1935,15 @@ purposes:
 It is good practice to make use of these conventions for comments in
 your own bpp control files.
 
-#### Explanation of the control file variables
+### Explanation of the control file variables
 
 Here we walk through the variables in the above control file example
 explaining the meaning of each and the valid values that can be
 specified. An exhaustive description of all control file variables and
-permissible values is given in
-Table [\[variableTable\]](#variableTable){reference-type="ref"
-reference="variableTable"}.
-
+permissible values is given in [Control File](#control-file).
+```
     seed = -1
-
+```
 This line specifies the seed value used to initialize the random number
 generator. Because BPP uses pseudorandom numbers to drive a stochastic
 algorithm for inference the results will vary between analyses initiated
@@ -1929,33 +1954,30 @@ that BPP use the clock on the computer to generate a seed. With this
 setting, every run of the program will automatically be started with a
 different seed. The seed that was used for a run is stored in a file
 generated by the program called SeedUsed.
-
+```
     seqfile = frogs.txt
     Imapfile = frogs.Imap.txt
     outfile = out.txt
     mcmcfile = mcmc.txt
-
+```
 These lines specify the names of the files used to run the program and
 summarize the output. The program will assume that all these files are
 located in the current working directory since no path is specified. The
 line `seqfile = frogs.txt` specifies that the sequence data are in the
-file named `frogs.txt`. See section [4.1](#sequence-file) for a 
+file named `frogs.txt`. See [Sequence File](#sequence-file) for a 
 description of the sequence data file format.
 The line `Imapfile = frogs.Imap.txt` specifies that the map file is
-named `frogs.Imap.txt`. See
-section [4.2](#imapfile){reference-type="ref" reference="imapfile"} for
+named `frogs.Imap.txt`. See [Imap File](#imap-file) for
 a description of the map file format. The lines `outfile = out.txt` and
 `mcmcfile = mcmc.txt` specify that the program output and mcmc samples
 are printed to files named `out.txt` and `mcmc.txt`, respectively. The
 format of the output file depends on the type of analysis being
-performed and is described in
-Chapter [8](#analysismethods){reference-type="ref"
-reference="analysismethods"}
-
+performed and is described in [Methods of Analysis](#methods-of-analysis).
+```
     # fixed species tree
     speciesdelimitation = 0 
     speciestree = 0
-
+```
 The line `speciesdelimitation = 0 ` specifies that the number of species
 is fixed (not delimited) and the line `speciestree = 0` specifies that
 the species phylogeny (topology) is fixed (not estimated). This
@@ -1964,11 +1986,11 @@ estimation under a MSC using multiple-loci and multiple-species data on
 a fixed species tree [@Rannala2003; @Burgess2008]. Analysis A00 is
 described in detail in section [8.1](#a00){reference-type="ref"
 reference="a00"}.
-
+```
     species&tree = 4  K  C  L  H
                    9  7 14  2
                    (((K, C), L), H);
-
+```
 The line `species&tree = 4 K C L H` specifies the number of
 species/populations and their names. This example specifies 4 species in
 the data, which are K, C, L and H. The next line ` 9 7 14 2` specifies
@@ -1997,10 +2019,10 @@ with introgression is different (see
 Newick and extended Newick formats for specifying phylogenetic trees are
 described in [Introgression Models](#introgression-models) and a good overview is found at
 <https://en.wikipedia.org/wiki/Newick_format>.
-
+```
     # sequence data are unphased for all 4 populations
     phase =   1  1  1  1
-
+```
 The `phase` variable is specified using a boolean (0/1) indicator
 variable for each species/population, with 0 (the default) specifying
 that sequences from that species are fully phased haplotypes and 1
@@ -2031,35 +2053,35 @@ phase flag for a species is 0, all sequences from that species are
 treated as resolved haplotype sequences, and ambiguities are interpreted
 in the usual way (for example, Y means one nucleotide that is either T
 or C).
-
+```
     # 0: no data (prior); 1:seq like
     usedata = 1  
-
+```
 The line `usedata = 1` specifies that the likelihood is used in the MCMC
 run to generate the posterior distribution of parameters. Setting this
 to 0 allows one to run the MCMC without sequence data to generate the
 prior (mostly used for debugging).
-
+```
     # number of data sets in seqfile
     nloci = 5  
-
+```
 The line `nloci = 5` specifies the number of loci (alignments) to be 5.
 There may be more loci in the sequence data file than is specified here.
 For example, if 200 loci exist in the sequence data file and you specify
 `nloci = 2` in the control file, BPP will read the first
 two loci only.
-
+```
     # remove sites with ambiguity data (1:yes, 0:no)?
     cleandata = 0    
-
+```
 The line `cleandata = 0` specifies that columns in the alignment which
 have gaps or ambiguity characters are retained and used in the
 likelihood calculation. Setting `cleandata = 1` instead specifies that
 such data are removed prior to analysis.
-
+```
     # invgamma(a, b) for theta
     thetaprior = invgamma 3 0.004 E  
-
+```
 The line `thetaprior = 3 0.004 E` specifies the inverse-gamma prior
 IG($\alpha, \beta$) for the $\theta$ parameters, with the mean to be
 $\beta/(\alpha-1)$. In the example, the mean is $0.004/(3 – 1) = 0.002$
@@ -2078,9 +2100,9 @@ the parameter space is reduced. This typically leads to improved mixing
 of the MCMC. However, with this option, the posterior of the $\theta$
 parameters will not be produced. To estimate the $\theta$ parameters,
 add the letter e (or E) on the line, as follows
-
+```
     thetaprior = invgamma 3 0.002 e
-
+```
 Whether $\theta$s are integrated out or estimated, other results (such
 as the posterior of the $\theta$ parameters or the posterior probability
 of species trees or species-delimitation models) should be identical. A
@@ -2106,10 +2128,10 @@ $\theta_H \approx 0.0006$, which means that two random sequences from
 the human population are different at  0.06% of sites, less than 1
 difference per kb. A sensible diffuse prior is then
 `thetaprior = 3 0.002`, with mean $0.002/(3 – 1) = 0.001$.
-
+```
     # invgamma(a, b) for root tau & Dirichlet(a) for other tau's
     tauprior = invgamma 3 0.002    
-
+```
 The line `tauprior = 3 0.002` specifies the inverse-gamma prior
 IG($\alpha, \beta$) for $\tau_0$, the divergence time parameter for the
 root in the species tree. Other divergence times are generated from the
@@ -2118,10 +2140,10 @@ mean is $0.002/(3 – 1) = 0.001$ (which means 0.1% average sequence
 divergence between the root of the species tree and the present time).
 If the mutation rate is $10^{–9}$ mutations/site/year, this distance
 will translate to a divergence time of 1 MY.
-
+```
     # finetune for GBtj, GBspr, theta, tau, mix, locusrate, seqerr
     finetune =  1: 5 0.001 0.001  0.001 0.3 0.33 1.0  
-
+```
 The line `finetune = 1: 5 0.001 0.001 0.001 0.3 0.33 1.0 ` specifies the
 step lengths used in proposals for the parameters of the MCMC algorithm.
 These step lengths can affect both mixing and convergence of the MCMC.
@@ -2135,7 +2157,7 @@ lengths, with the program adjusting/optimizing step lengths using the
 information collected during the burnin step. Automatic adjustment works
 well in most cases and is usually the best option. Some notes about
 manually adjusting the step lengths are provided below in section ?.
-
+```
     # MCMC samples, locusrate, heredityscalars, Genetrees
     print = 1 0 0 0   
 
@@ -2144,7 +2166,7 @@ manually adjusting the step lengths are provided below in section ?.
     sampfreq = 2
 
     nsample = 100000
-
+```
 The line `print = 1 0 0 0` specifies the information that is printed out
 during the MCMC run. It has several boolean variables (0 for off and 1
 for on) that control the printouts during the MCMC. The first variable
@@ -2240,9 +2262,9 @@ bases are $1/4$ each. This model is the default in BPP and will be used
 if no model is specified in the control file. The control file variable
 `model` specifies the substitution model and the explicit specification
 of the JC69 model is:
-
+```
     model = JC69
-
+```
 The JC69 model appears exceedingly unrealistic. However, for closely
 related sequences (with few multiple substitutions) it often performs as
 well as more sophisticated models while incurring much less
@@ -2261,17 +2283,17 @@ to A and so on. The GTR model accommodates factors such as
 transition-transversion bias and should be used when sequences are more
 divergent (distantly related species). The control file specification of
 the GTR model is:
-
+```
     model = GTR
-
+```
 Note that if the GTR model is used, two other variables may be specified
 in the control file: `Qrates` and `basefreqs`. The `Qrates` variable
 specifies whether the exchangeability parameters of the GTR model are
 fixed or variable as well as either their fixed values, or prior mean
 values, respectively. The control file specification is:
-
+```
     Qrates = B a b c d e f
-
+```
 The variable `B` is either 0 (variable exchangeability parameters) or 1
 (fixed exchangeability parameters). The variables `a b c d e f` are
 positive numbers specifying the exchangeability parameters for TC, TA,
@@ -2281,18 +2303,18 @@ the relative rates matter because the rate matrix is scaled to have an
 overall average substitution rate of 1. Thus, for the model of fixed
 rates if x is any positive number a b c d e f and xa xb xc xd xe xf are
 equivalent specifications. An example with fixed rates is as follows:
-
+```
     Qrates = 1  2 1 1 1 1 2
-
+```
 which specifies $a=2,b=c=d=e=1,f=2$ so that the transition rate is twice
 as high as the transversion rate, corresponding to a K80 or HKY model.
 In most cases, users will want to use the GTR model with exchangeability
 parameters variable. Using this specification, the posterior
 distribution of the parameters will be estimated from the data. An
 example with variable rates is as follows:
-
+```
     Qrates = 0  10 5 5 5 5 10
-
+```
 The absolute magnitude of the numbers *does matter* in this case as it
 determines the variance of the prior probability distribution on
 exchangeability parameters. The variance is inversely proportional to
@@ -2316,23 +2338,23 @@ GTR model is the `basefreqs` variable which specifies whether the
 stationary nucleotide (base) frequencies are fixed, or variable, and
 either their fixed values, or relative prior means, respectively. The
 control file specification is:
-
+```
     basefreqs = B T C A G
-
+```
 where B is either 0 (variable base frequencies) or 1 (fixed base
 frequencies) and T C A and G are numbers specifying the frequencies of
 bases T, C, A and G, respectively. An example with fixed base
 frequencies is as follows:
-
+```
     basefreqs = 1  0.1 0.2 0.2 0.5
-
+```
 In most cases, users will want to use the variable base frequencies
 setting which specifies that the posterior distribution of base
 frequencies is estimated from the data. An example with variable base
 frequencies is as follows:
-
+```
     0  10 10 10 10
-
+```
 Here the 4 variables T C A G specify the alpha parameters of a Dirichlet
 prior distribution on the nucleotide frequencies. So, the prior mean
 frequency of base A in this example is $10/40 = 1/4$ and the variance is
@@ -2745,13 +2767,11 @@ tree with one or more introgression events as well as a prior
 distribution for the introgression probability $\varphi$. The MSci model
 is specified in the `species&tree` block using the extended Newick
 notation [@Cardona2008]
-(fig. [6.1](#fig-msci-models){reference-type="ref"
-reference="fig-msci-models"}).
-
+```
     species&tree = 3  A  B  C
     10 10 10
     ((A, (C)H[&phi=0.5,&tau-parent=yes])S, (H[&tau-parent=yes], B) T)R;
-
+```
 The rules for the extended Newick format are as follows. '(A, B)S'
 specifies two branches from S to A and from S to B, while '(A)H'
 specifies one branch from H to A. Every branch in the tree model is
@@ -2771,10 +2791,11 @@ finally in model (C), none of those four parameters exists in the model.
 Model (D) specifies a bidirectional introgression event between species
 A and B.
 
-![Four different types of MSci models implemented in [bpp]{.smallcaps}.
+![MSCI-models](https://github.com/bpp/bpp-manual/blob/191d107413566b145360597fdfdfef3e68ce9173/figures/fig-msci-models.png?raw=true)
+
+**Four different types of MSci models implemented in BPP**
 The models are specified using the extended Newick format, as follows:\
 ` (A): ((A, (C)H[&phi=0.5,&tau-parent=yes])S, (H[&tau-parent=yes], B) T)R; (B): ((A, (C)H[&phi=0.5,&tau-parent=no])S, (H[&tau-parent=yes], B) T)R; (C): ((A, (C)H[&phi=0.5,&tau-parent=no])S, (H[&tau-parent=no], B) T)R; (D): ((A, (B) Y[&phi=0.3])X, (X[&phi=0.1])Y)R; (D): ((A, (B)Y)X, (X)Y)R; (D): ((A, Y)X, (B, X)Y) R; (D): ((A, y)x, (B, x) y) r; `
-[]{label="fig-msci-models"}](figures/fig-msci-models){#fig-msci-models}
 
 The control file variable `phiprior` specifies the prior probability for
 the $\varphi$ parameter, which is a beta distribution with parameters
@@ -3795,22 +3816,22 @@ instruction sets (also called vector instructions) available on modern
 processors. It automatically detects and uses the best instruction set
 available so you don't have to do anything about this. However, you can
 manually specify and force an instruction set in the control file using
-the arch tag. For instance, arch=SSE forces [bpp]{.smallcaps} to use the
+the arch tag. For instance, arch=SSE forces BPP to use the
 SSE instruction set even if AVX (which has twice the register size of
 SSE and thus in theory yields twice the speedup) is present on the
 system. To completely disable vector instruction, one can use the
 arch=CPU option. The available values for the arch tag are 'CPU', 'SSE',
 'AVX' and 'AVX2'.
 
-![Modern computer architecture using Non-Uniform momery access (NUMA).
-[]{label="fig-numa"}](figures/fig-numa){#fig-numa}
+![Fig-Numa](https://github.com/bpp/bpp-manual/blob/191d107413566b145360597fdfdfef3e68ce9173/figures/fig-numa.png?raw=true)
 
-[Bpp4]{.smallcaps} can use multiple cores/threads. The control variable
-threads has the following syntax.
+Modern computer architecture using Non-Uniform momery access (NUMA).
 
+BPP4 can use multiple cores/threads. The control variable threads has the following syntax.
+```
     Threads = 8 19 1
-
-This means [bpp]{.smallcaps} will use 8 threads, starting from
+```
+This means BPP will use 8 threads, starting from
 core/thread 19, with increment 1; in other words hardware threads 19-36
 will be used. The software threads are pinned onto the hardware threads
 and they not allowed to migrate. We found that this helps with
@@ -3847,15 +3868,15 @@ your servers. Adjust the step lengths first. Then use burnin=0 and a
 small nsample so that the running time is about 1-2 minutes. Change
 threads and record running time.
 
-Make sure all threads for the same [bpp]{.smallcaps} job are on the same
+Make sure all threads for the same BPP job are on the same
 CPU. Use lscpu to see the machine configuration and htop to examine the
 load on the hardware threads.
 
 ### Checkpointing
 
-This option instructs [bpp]{.smallcaps} to create a checkpoint file
+This option instructs BPP to create a checkpoint file
 (save the progress) after a specified number of MCMC iterations. The
-MCMC loop in [bpp]{.smallcaps} consists of
+MCMC loop in BPP consists of
 `N = burnin + sampfreq*nsample` iterations, numbered as $1,2,\cdots,N$.
 There are two formats, where X, Y are whole numbers:
 
@@ -3946,7 +3967,7 @@ inserted at the beginning, like the following
     BayesFactorBeta = 0.122298 *  w=0.124629.ctl
 
 This specifies the beta value when the control file is used to run
-[bpp]{.smallcaps}.
+BPP.
 
 Second `BFdriver` creates a file named `betaweights.txt`, which lists
 the beta values and Gauss-Legendre weights. I have copied those values
@@ -3992,7 +4013,7 @@ My runs gave the log marginal likelihood for tree 2 to be $-3186.14$.
 The ratio of the posterior probabilities for the two trees is then
 estimated to be
 $P_1/P_2 = \exp\{-3185.93 - (-3186.14)\} = exp\{0.21\} = 1.24$. With
-[bpp]{.smallcaps}4.0 and the inverse-gamma priors on $\theta$ and
+BPP4.0 and the inverse-gamma priors on $\theta$ and
 $\tau$s, the MCMC runs (A01) gave the posterior probabilities for trees
 1 and 2 as 0.167 and 0.137, with the ratio 1.22. The MCMC runs and the
 marginal likelihood calculations seem to agree with each other. (Note
@@ -4014,7 +4035,7 @@ The simulation option of [bpp4]{.smallcaps} is the MCCOAL program in
 version 3.4 and earlier. This can be used to simulate gene trees and
 sequence alignments at multiple loci under the MSC ([Rannala and Yang 2003](https://doi.org/10.1093/genetics/164.4.1645) and
 MSci [Flouri et al 2020](https://doi.org/10.1093/molbev/msz296) models. While the inference program
-[bpp]{.smallcaps} implements the JC model only, the simulation program
+BPP implements the JC model only, the simulation program
 allows GTR+G (and its special cases) and allows among-loci heterogeneity
 in the process of sequence evolution. The different loci can have
 different exchangeability parameters ($a, b, c, d, e, f$) and base
@@ -4077,7 +4098,7 @@ locus.
 By default MCcoal prints out the sequence alignment at each locus, but
 if you use file format 1 (`seqfile = MySeq.txt 1`), the program will
 print out site pattern counts instead. The file may then be smaller.
-This format is readable by [bpp]{.smallcaps} and [3s]{.smallcaps}, but
+This format is readable by BPP and [3s]{.smallcaps}, but
 not by other programs.
 
 `phase.` This variable is used in the same way as in the inference (data
