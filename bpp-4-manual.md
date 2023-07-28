@@ -454,8 +454,9 @@ Imap file and this two-layer design is that one may wish to analyze the
 same sequence data with different population/species assignments of
 individual IDs. This can be achieved by editing the small Imap file
 rather than editing the larger sequence data file.
+![imap](https://github.com/bpp/bpp-manual/blob/main/figures/fig-imap.png?raw=true)
 
-![Imap file example](https://github.com/bpp/bpp-manual/blob/ed4235ec6797b653b89dc096800887672b794da5/figures/fig-imap.png?raw=true)
+
 
 An example Imap file showing the sequence ID in the Imap file
 corresponding to that in the sequence file. Note that the caret \^
